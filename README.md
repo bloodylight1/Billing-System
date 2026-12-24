@@ -60,19 +60,25 @@ Billing-System/
 ## Screenshots
 
 Here are project screenshots to showcase the user interface.
-
+###Home Page
 ![Home Page](screenshots/home.png)
 
+###Invoice List
 ![Invoice List](screenshots/invoice_list.png)
 
+###Add Invoice
 ![Add Invoice](screenshots/add_invoice.png)
 
+###Update Invoice
 ![Update Invoice](screenshots/update_invoice.png)
 
+###Delete Invoice
 ![Delete Invoice](screenshots/delete_invoice.png)
 
+##Customer Information
 ![Customer Informations](screenshots/customer_list.png)
 
+###Admin Panel
 ![Admin Panel](screenshots/admin_panel.png)
 
 
