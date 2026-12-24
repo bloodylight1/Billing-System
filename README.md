@@ -61,7 +61,6 @@ Billing-System/
 
 Here are project screenshots to showcase the user interface.
 
-```markdown
 ![Home Page](screenshots/home.png)
 
 ![Invoice List](screenshots/invoice_list.png)
@@ -75,7 +74,7 @@ Here are project screenshots to showcase the user interface.
 ![Customer Informations](screenshots/customer_list.png)
 
 ![Admin Panel](screenshots/admin_panel.png)
-```
+
 
 ## Future Improvements
 
