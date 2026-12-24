@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064e3b">
+    <title>{% block title %}Billing System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="/">
+                <span class="brand-mark">B</span>
+                <span>Billing<span class="brand-light">System</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/invoices/" class="nav-link">Invoices</a>
+                <a href="/cust_name/" class="nav-link">Customers</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Billing System. All rights reserved.</span>
+            <span class="footer-note">Enjoy your billing experience!</span>
+        </div>
+    </footer>
+</body>
+</html>

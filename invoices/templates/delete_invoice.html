@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Invoice | Billing System{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">DELETE RECORD</span>
+    <h1>Delete Invoice</h1>
+    <p>Review this action carefully before continuing.</p>
+</section>
+
+<section class="form-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Confirm deletion</h2>
+            <p>This action will permanently remove the invoice.</p>
+        </div>
+        <span class="panel-tag">DELETE INVOICE</span>
+    </div>
+
+    <p>
+        <strong>Are you sure you want to delete the invoice for "{{ object.customer_name }}" ?</strong>
+    </p>
+
+    <p>
+        This action cannot be undone. Please make sure you selected
+        the correct invoice.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-actions">
+            <button type="submit" class="button button-ghost">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'show-invoices' %}" class="button button-ghost">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</section>
+
+{% endblock %}

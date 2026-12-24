@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Invoices | Billing System{% endblock %}
+
+{% block content %}
+<section class="page-heading page-heading-actions">
+    <div>
+        <span class="eyebrow">FINANCE OVERVIEW</span>
+        <h1>Invoices</h1>
+        <p>Review customer billing details and invoice totals.</p>
+    </div>
+    <a class="button button-green" href="{% url 'add-invoice' %}">+ Add invoice</a>
+</section>
+
+<section class="invoice-list">
+    {% for invoice in invoices %}
+        <article class="invoice-card">
+            <div class="invoice-card-top">
+                <div>
+                    <span class="eyebrow">INVOICE RECORD</span>
+                    <h2>{{ invoice.customer_name|upper }}</h2>
+                    <p class="muted">Customer ID: {{ invoice.customer_id }}</p>
+                </div>
+                {% if invoice.total_price > 500 %}
+                    <span class="status-badge status-high">High value</span>
+                {% else %}
+                    <span class="status-badge status-normal">Standard</span>
+                {% endif %}
+            </div>
+
+            <div class="invoice-details">
+                <div class="detail-item">
+                    <span class="detail-label">TOTAL PRICE</span>
+                    <strong class="invoice-price">{{ invoice.total_price }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">INVOICE DATE</span>
+                    <strong>{{ invoice.date|date:"d M Y"|default:"Not provided" }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">PAYMENT STATUS</span>
+                    <strong class="{% if invoice.is_paid %}paid-text{% else %}unpaid-text{% endif %}">
+                        {{ invoice.is_paid|yesno:"Paid,Not paid" }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="invoice-note">
+                {% if invoice.total_price > 500 %}
+                    This is a high-value invoice.
+                {% else %}
+                    This is a standard-value invoice.
+                {% endif %}
+            </div>
+
+            <div class="invoice-actions">
+                <a class="button button-ghost"
+                   href="{% url 'update-invoice' invoice.pk %}">
+                    Edit
+                </a>
+
+                <a class="button button-ghost"
+                   href="{% url 'delete-invoice' invoice.pk %}">
+                    Delete
+                </a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <span class="empty-icon">▤</span>
+            <h3>No invoices found</h3>
+            <p>There are currently no invoice records to display.</p>
+            <a class="button button-green empty-action" href="{% url 'add-invoice' %}">Create your first invoice</a>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

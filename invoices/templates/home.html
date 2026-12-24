@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Home | Billing System{% endblock %}
+
+{% block content %}
+<section class="welcome-card">
+    <div class="welcome-copy">
+        <span class="eyebrow">YOUR WORKSPACE</span>
+        <h1>Welcome to your <span>Billing System</span></h1>
+        <p>Keep your customer information and invoices organized in one simple place.</p>
+        <div class="welcome-actions">
+            <a class="button button-primary" href="/invoices/">View invoices <span aria-hidden="true">&rarr;</span></a>
+            <a class="button button-secondary" href="/add_invoice/">Add an invoice</a>
+        </div>
+    </div>
+    <div class="welcome-art" aria-hidden="true">
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+        <div class="receipt">
+            <div class="receipt-top"><span></span><span></span><span></span></div>
+            <div class="receipt-line wide"></div>
+            <div class="receipt-line"></div>
+            <div class="receipt-line short"></div>
+            <div class="receipt-total"><span></span><strong></strong></div>
+            <div class="receipt-stamp">PAID</div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">QUICK ACCESS</span>
+            <h2>Where would you like to go?</h2>
+        </div>
+    </div>
+    <div class="quick-grid">
+        <a class="quick-card" href="/invoices/">
+            <span class="quick-icon invoice-icon">↗</span>
+            <span class="quick-card-title">Invoices</span>
+            <span class="quick-card-text">Review invoice details, totals and dates.</span>
+            <span class="card-arrow">Explore invoices &rarr;</span>
+        </a>
+        <a class="quick-card" href="/cust_name/">
+            <span class="quick-icon customer-icon">◎</span>
+            <span class="quick-card-title">Customers</span>
+            <span class="quick-card-text">Browse your customer information.</span>
+            <span class="card-arrow">View customers &rarr;</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

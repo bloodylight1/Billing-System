@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Update Invoice | Billing System{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">EDIT RECORD</span>
+    <h1>Update Invoice</h1>
+    <p>Make changes to the invoice information and save your updates.</p>
+</section>
+
+<section class="form-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Invoice information</h2>
+            <p>Review the existing details and update the fields you need.</p>
+        </div>
+        <span class="panel-tag">EDIT INVOICE</span>
+    </div>
+
+    <form method="post" class="invoice-form">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="button button-green">
+                Save Changes
+            </button>
+
+            <a href="{% url 'show-invoices' %}" class="button button-ghost">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</section>
+
+{% endblock %}

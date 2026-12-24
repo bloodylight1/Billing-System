@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Customers | Billing System{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">DIRECTORY</span>
+    <h1>Customers</h1>
+    <p>Browse the customer records in your billing system.</p>
+</section>
+
+<section class="data-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Customer list</h2>
+            <p>Your registered customers</p>
+        </div>
+        <span class="panel-tag">CUSTOMERS</span>
+    </div>
+
+    {% for customer in customers %}
+        <article class="customer-row">
+            <div class="avatar">{{ customer.customer_name|default:"?"|first|upper }}</div>
+            <div class="customer-info">
+                <h3>{{ customer.customer_name|upper }}</h3>
+                <p>Customer ID: <strong>{{ customer.customer_id }}</strong></p>
+            </div>
+            <span class="record-label">Customer</span>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <span class="empty-icon">◎</span>
+            <h3>No customers found</h3>
+            <p>Customer records will appear here when available.</p>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}
