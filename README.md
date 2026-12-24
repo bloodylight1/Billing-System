@@ -16,11 +16,10 @@ A simple and modern **Billing and Invoice Management System** built with Python 
 
 ## Technologies Used
 
-- **Python**
-- **Django**
-- **HTML5**
-- **CSS3**
-- **SQLite3**
+-**Backend: Python, Django**
+-**Frontend: HTML, CSS**
+-**Database: SQLite**
+-**Version Control: Git and GitHub**
 
 ## Project Structure
 

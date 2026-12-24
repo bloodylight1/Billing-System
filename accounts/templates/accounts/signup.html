@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="form-panel auth-panel">
+    <header class="panel-heading">
+        <h2>Create an Account</h2>
+    </header>
+    <form class="invoice-form" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Sign up</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

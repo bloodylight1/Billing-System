@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from invoices import views
+from django.contrib.auth import views as auth_views
+from accounts import views as account_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,5 +27,9 @@ urlpatterns = [
     path('cust_name/', views.ListCustomerView.as_view(), name='customer-name'),
     path('add_invoice/', views.AddInvoiceView.as_view(), name='add-invoice'),
     path('update_invoice/<int:pk>/', views.UpdateInvoiceView.as_view(), name='update-invoice'),
-    path('delete_invoice/<int:pk>/', views.DeleteInvoiceView.as_view(), name='delete-invoice')
+    path('delete_invoice/<int:pk>/', views.DeleteInvoiceView.as_view(), name='delete-invoice'),
+
+    path('login/', auth_views.LoginView.as_view(template_name='accounts/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('signup/', account_views.signup, name = 'signup')
 ]

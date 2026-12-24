@@ -108,6 +108,17 @@ a {
     outline: none;
 }
 
+.nav-logout-form {
+    margin: 0;
+}
+
+.nav-logout-form .nav-link {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
 /* Main layout and footer */
 
 .main-content {
@@ -685,6 +696,11 @@ a {
 
 .form-panel {
     overflow: hidden;
+}
+
+.auth-panel {
+    max-width: 480px;
+    margin-inline: auto;
 }
 
 .invoice-form {

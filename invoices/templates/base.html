@@ -19,6 +19,15 @@
                 <a href="/" class="nav-link">Home</a>
                 <a href="/invoices/" class="nav-link">Invoices</a>
                 <a href="/cust_name/" class="nav-link">Customers</a>
+                {% if user.is_authenticated %}
+                    <form class="nav-logout-form" action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="nav-link" type="submit">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'signup' %}" class="nav-link">Sign up</a>
+                {% endif %}
             </div>
         </nav>
     </header>
