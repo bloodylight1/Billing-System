@@ -1,10 +1,11 @@
 # Billing System
 
-A simple and modern **Billing and Invoice Management System** built with Python and Django. This project allows users to manage invoices through a clean interface with an Emerald Green theme.
+A simple and modern **Billing and Invoice Management System** built with Python and Django. This project allows users to manage invoices with account registration through a clean responsive interface with an Emerald Green theme.
 
 ## Features
 
-- Dashboard / Home page
+- Home page
+- User authentication
 - View customer information
 - Create new invoices
 - Display all invoices
@@ -23,9 +24,18 @@ A simple and modern **Billing and Invoice Management System** built with Python 
 
 ## Project Structure
 
-```text
+```
 Billing-System/
 │
+├── accounts/
+│   ├── migrations/
+│   ├── templates/accounts/
+│   │   ├── login.html
+│   │   └── signup.html
+│   ├── forms.py
+│   ├── models.py
+│   └── views.py
+|
 ├── invoices/
 │   ├── migrations/
 │   ├── static/
@@ -59,6 +69,7 @@ Billing-System/
 ## Screenshots
 
 Here are project screenshots to showcase the user interface.
+
 ### Home Page
 ![Home Page](screenshots/home.png)
 
@@ -77,18 +88,21 @@ Here are project screenshots to showcase the user interface.
 ## Customer Information
 ![Customer Informations](screenshots/customer_list.png)
 
-### Admin Panel
-![Admin Panel](screenshots/admin_panel.png)
+## Login
+![Login](screenshots/login.png)
+
+## Registration
+![Registration](screenshots/registration.png)
 
 
 ## Future Improvements
 
-- User authentication and authorization
 - PDF invoice generation
 - Invoice search and filtering
+- Dashboard analytics
 - Payment status tracking
 - Dashboard analytics
-- Online deployment
+- Deployment configuration
 
 ## Author
 
