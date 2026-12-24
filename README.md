@@ -75,7 +75,7 @@ Here are project screenshots to showcase the user interface.
 ### Delete Invoice
 ![Delete Invoice](screenshots/delete_invoice.png)
 
-##Customer Information
+## Customer Information
 ![Customer Informations](screenshots/customer_list.png)
 
 ### Admin Panel
