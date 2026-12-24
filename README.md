@@ -88,7 +88,7 @@ Here are project screenshots to showcase the user interface.
 
 ## Author
 
-[@bloodylight1]
+@bloodylight1
 
 ## License
 
